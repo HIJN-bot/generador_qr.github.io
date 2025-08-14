@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registro de Estudiante</title>
+</head>
+<body>
+  <h1>Registro de Estudiante</h1>
+  <form id="form">
+    <input type="text" id="nombre" placeholder="Nombre" required><br>
+    <input type="text" id="grado" placeholder="Grado" required><br>
+    <button type="submit">Enviar</button>
+  </form>
+  <p id="mensaje"></p>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+    // Tu configuración de Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs99TWoFmBwh2OMG1yYTVwa_KKJYUN46Q",
+      authDomain: "qr-estudiantes-c4d87.firebaseapp.com",
+      projectId: "qr-estudiantes-c4d87",
+      storageBucket: "qr-estudiantes-c4d87.firebasestorage.app",
+      messagingSenderId: "421284204906",
+      appId: "1:421284204906:web:9714963399e934a1b79513",
+      measurementId: "G-SZW784PBFK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Cuando se envía el formulario
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value;
+      const grado = document.getElementById("grado").value;
+
+      try {
+        await addDoc(collection(db, "estudiantes"), { nombre, grado });
+        document.getElementById("mensaje").textContent = "Datos enviados";
+        document.getElementById("form").reset();
+      } catch (error) {
+        document.getElementById("mensaje").textContent = "Error al enviar";
+      }
+    });
+  </script>
+</body>
+</html>

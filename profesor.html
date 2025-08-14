@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profesor - Lista</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+  <h1>Código QR para estudiantes</h1>
+  <canvas id="qrcode"></canvas>
+
+  <h2>Lista de estudiantes</h2>
+  <ul id="lista"></ul>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs99TWoFmBwh2OMG1yYTVwa_KKJYUN46Q",
+      authDomain: "qr-estudiantes-c4d87.firebaseapp.com",
+      projectId: "qr-estudiantes-c4d87",
+      storageBucket: "qr-estudiantes-c4d87.firebasestorage.app",
+      messagingSenderId: "421284204906",
+      appId: "1:421284204906:web:9714963399e934a1b79513",
+      measurementId: "G-SZW784PBFK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Generar QR que apunte al formulario del estudiante
+    const enlaceFormulario = window.location.origin + "/estudiante.html";
+    QRCode.toCanvas(document.getElementById("qrcode"), enlaceFormulario, { width: 200 });
+
+    // Mostrar lista de estudiantes
+    async function cargarLista() {
+      const querySnapshot = await getDocs(collection(db, "estudiantes"));
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+      querySnapshot.forEach(doc => {
+        const li = document.createElement("li");
+        li.textContent = doc.data().nombre + " - " + doc.data().grado;
+        lista.appendChild(li);
+      });
+    }
+    cargarLista();
+  </script>
+</body>
+</html>
